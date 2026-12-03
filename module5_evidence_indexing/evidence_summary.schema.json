@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TRACE-AI evidence_summary.json (schema_version 1.0)",
+  "type": "object",
+  "required": ["schema_version", "run_id", "built_utc", "indexing_status", "total_frames", "total_detections",
+               "embedded_detections", "clustered_detections", "unassigned_detections", "not_embedded_detections",
+               "failed_or_missing_evidence_references", "cluster_count", "clusters", "validation", "declared_vs_computed"],
+  "properties": {
+    "total_frames": {"type": "integer"},
+    "total_detections": {"type": "integer", "description": "Detections listed by the detection manifest (orphan observations are counted separately)."},
+    "embedded_detections": {"type": "integer", "description": "Records whose embedding_status is success."},
+    "clustered_detections": {"type": "integer"},
+    "unassigned_detections": {"type": "integer", "description": "Embedded but in no cluster (noise)."},
+    "not_embedded_detections": {"type": "integer", "description": "Failed or skipped embeddings (cannot be clustered)."},
+    "failed_or_missing_evidence_references": {"type": "object", "required": ["records_with_reference_errors", "distinct_missing_files", "missing_files"]},
+    "cluster_count": {"type": "integer"},
+    "clusters": {"type": "array", "items": {"type": "object",
+                 "required": ["cluster_id", "member_count", "first_observed_timestamp_ms", "last_observed_timestamp_ms"]}},
+    "validation": {"type": "object", "required": ["error_count", "warning_count", "issues_by_code"]},
+    "declared_vs_computed": {"type": "object", "description": "Counts declared by the source manifests next to any mismatch with the counts computed from the records. Everything else in this file is computed."}
+  }
+}

@@ -1,0 +1,4 @@
+record_id,run_id,source_video_id,detection_id,cluster_id,cluster_membership_status,frame_id,source_frame_index,timestamp_ms,detection_confidence,bbox_x_min,bbox_y_min,bbox_x_max,bbox_y_max,crop_width,crop_height,embedding_status,embedding_index,face_crop_path,processed_image_path,original_frame_path,evidence_validation_status,issue_codes
+EV_000000,sample_run,VID_DF3F6DDF858C,DET_000000,U01,clustered,FRAME_000000,0,0,1.0,176,65,273,162,127,127,success,0,faces/DET_000000.jpg,preprocessed/frame_000000.jpg,frames/frame_000000.jpg,valid,
+EV_000001,sample_run,VID_DF3F6DDF858C,DET_000001,U01,clustered,FRAME_000002,4,2000,1.0,176,66,272,162,126,126,success,1,faces/DET_000001.jpg,preprocessed/frame_000004.jpg,frames/frame_000004.jpg,valid,
+EV_000002,sample_run,VID_DF3F6DDF858C,DET_000002,,unassigned,FRAME_000002,4,2000,1.0,750,66,848,164,128,128,success,2,faces/DET_000002.jpg,preprocessed/frame_000004.jpg,frames/frame_000004.jpg,valid,

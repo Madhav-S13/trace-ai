@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TRACE-AI evidence_index.json (schema_version 1.0)",
+  "type": "object",
+  "required": ["schema_version", "run_id", "built_utc", "indexing_status", "source_manifests", "record_counts",
+               "validation", "frames", "clusters", "evidence_records"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "run_id": {"type": "string"},
+    "built_utc": {"type": "string"},
+    "indexing_status": {"enum": ["complete", "partial"], "description": "complete = no error-level issues (warnings allowed); partial = at least one error. A failed build writes no index."},
+    "path_base": {"type": "string"},
+    "source_manifests": {"type": "object", "description": "One entry per manifest read: relative path, SHA-256, schema_version and status. The hash lets --verify detect a stale index."},
+    "source_video": {"type": "object", "description": "source_video_id, source_video_path (as supplied to Module 1), fps, size, frame count."},
+    "record_counts": {"type": "object", "required": ["frames", "detections", "evidence_records", "orphan_observations", "clusters"]},
+    "validation": {"type": "object", "required": ["error_count", "warning_count", "issues"],
+                   "properties": {"issues": {"type": "array", "items": {"type": "object", "required": ["severity", "code", "message"],
+                                                                         "properties": {"severity": {"enum": ["error", "warning"]}, "code": {"type": "string"}}}}}},
+    "provisional_notice": {"type": "string"},
+    "frames": {"type": "array", "items": {"type": "object",
+               "required": ["frame_id", "source_frame_index", "timestamp_ms", "original_frame_path", "processed_image_path",
+                            "extraction_status", "preprocessing_status", "detection_status", "detection_count", "detection_ids"]}},
+    "clusters": {"type": "array", "items": {"type": "object",
+                 "required": ["cluster_id", "member_detection_ids", "member_count", "first_observed_timestamp_ms",
+                              "last_observed_timestamp_ms", "distinct_frame_count", "quality_flags", "missing_member_detection_ids"],
+                 "description": "Computed from the evidence records, not copied from the clustering manifest. first/last are observation times, not proof of presence."}},
+    "evidence_records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["record_id", "run_id", "source_video_id", "source_video_path", "frame_id", "source_frame_index", "timestamp_ms",
+                     "detection_id", "cluster_id", "face_crop_path", "processed_image_path", "original_frame_path", "bbox_xyxy",
+                     "detection_confidence", "crop_width", "crop_height", "embedding_path", "embedding_index", "embedding_status",
+                     "cluster_membership_status", "evidence_validation_status", "error", "issue_codes"],
+        "properties": {
+          "record_id": {"type": "string", "pattern": "^EV_[0-9]{6,}$", "description": "Unique per record, even if a detection_id is duplicated in a source."},
+          "cluster_id": {"type": ["string", "null"], "description": "Provisional anonymous group from Module 4; null = not assigned."},
+          "embedding_status": {"enum": ["success", "failed", "skipped", "missing"]},
+          "cluster_membership_status": {"enum": ["clustered", "unassigned", "not_embedded", "unknown", "invalid_cluster_reference"]},
+          "evidence_validation_status": {"enum": ["valid", "warning", "invalid"]},
+          "issue_codes": {"type": "array", "items": {"type": "string"}},
+          "detection_source": {"enum": ["detection_manifest", "clustering_manifest_only"]},
+          "bbox_xyxy": {"type": ["array", "null"], "description": "[x_min, y_min, x_max, y_max] in processed-image pixels, max exclusive."}
+        }
+      }
+    }
+  }
+}

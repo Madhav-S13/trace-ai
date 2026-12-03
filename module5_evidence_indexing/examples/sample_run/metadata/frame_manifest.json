@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "run_id": "sample_run",
+  "source_video": "sample_scene.avi",
+  "source_video_id": "VID_DF3F6DDF858C",
+  "video_fps": 2.0,
+  "video_frame_count": 6,
+  "video_width": 1024,
+  "video_height": 512,
+  "reported_duration_ms": 3000,
+  "sampling_interval_seconds": 1.0,
+  "extraction_status": "success",
+  "extracted_frame_count": 3,
+  "frames": [
+    {
+      "frame_id": "FRAME_000000",
+      "source_frame_index": 0,
+      "timestamp_ms": 0,
+      "image_path": "frames/frame_000000.jpg",
+      "width": 1024,
+      "height": 512
+    },
+    {
+      "frame_id": "FRAME_000001",
+      "source_frame_index": 2,
+      "timestamp_ms": 1000,
+      "image_path": "frames/frame_000002.jpg",
+      "width": 1024,
+      "height": 512
+    },
+    {
+      "frame_id": "FRAME_000002",
+      "source_frame_index": 4,
+      "timestamp_ms": 2000,
+      "image_path": "frames/frame_000004.jpg",
+      "width": 1024,
+      "height": 512
+    }
+  ],
+  "module": "frame_extraction",
+  "created_utc": "2026-10-24T13:33:13+00:00",
+  "source_video_sha256": "df3f6ddf858c164ca081f162828e6dacaa3b474e835e3840c69f4bb883706651",
+  "sampling_interval_frames": 2,
+  "effective_sampling_interval_seconds": 1.0,
+  "timestamp_basis": "nominal: round_half_up(source_frame_index * 1000 / video_fps) using container FPS metadata; not an exact capture time; assumes constant frame rate",
+  "image_format": "jpg",
+  "frames_read": 6,
+  "failed_frames": [],
+  "warnings": []
+}

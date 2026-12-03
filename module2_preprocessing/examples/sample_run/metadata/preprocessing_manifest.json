@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0",
+  "run_id": "sample_run",
+  "source_manifest_path": "metadata/frame_manifest.json",
+  "preprocessing_config": {
+    "max_width": 960,
+    "max_height": 540,
+    "resize_policy": "preserve_aspect_ratio_no_upscale",
+    "interpolation": "INTER_AREA",
+    "brightness_contrast": {
+      "enabled": true,
+      "contrast_alpha": 1.5,
+      "brightness_beta": 25.0
+    },
+    "denoise": {
+      "enabled": true,
+      "strength": 6.0,
+      "method": "fastNlMeansDenoisingColored(templateWindowSize=7, searchWindowSize=21)"
+    },
+    "operation_order": [
+      "resize",
+      "denoise",
+      "brightness_contrast"
+    ],
+    "image_format": "jpg",
+    "jpeg_quality": 95
+  },
+  "processing_status": "complete",
+  "input_frame_count": 3,
+  "processed_frame_count": 3,
+  "failed_frame_count": 0,
+  "frames": [
+    {
+      "frame_id": "FRAME_000000",
+      "source_frame_index": 0,
+      "timestamp_ms": 0,
+      "original_image_path": "frames/frame_000000.jpg",
+      "processed_image_path": "preprocessed/frame_000000.jpg",
+      "original_width": 1920,
+      "original_height": 1080,
+      "processed_width": 960,
+      "processed_height": 540,
+      "operations_applied": [
+        "resize",
+        "denoise",
+        "brightness_contrast"
+      ],
+      "status": "success",
+      "original_sha256": "bd50ad4d88697c34ae8941642f708ddad69504fc28a7f5b893da207baaeda721",
+      "reused_existing_output": false,
+      "warnings": []
+    },
+    {
+      "frame_id": "FRAME_000001",
+      "source_frame_index": 2,
+      "timestamp_ms": 1000,
+      "original_image_path": "frames/frame_000002.jpg",
+      "processed_image_path": "preprocessed/frame_000002.jpg",
+      "original_width": 1920,
+      "original_height": 1080,
+      "processed_width": 960,
+      "processed_height": 540,
+      "operations_applied": [
+        "resize",
+        "denoise",
+        "brightness_contrast"
+      ],
+      "status": "success",
+      "original_sha256": "b60d5296f9f507bed46f606512dd0e8b9ab5405bce76f287ee3bacc3d984cb29",
+      "reused_existing_output": false,
+      "warnings": []
+    },
+    {
+      "frame_id": "FRAME_000002",
+      "source_frame_index": 4,
+      "timestamp_ms": 2000,
+      "original_image_path": "frames/frame_000004.jpg",
+      "processed_image_path": "preprocessed/frame_000004.jpg",
+      "original_width": 1920,
+      "original_height": 1080,
+      "processed_width": 960,
+      "processed_height": 540,
+      "operations_applied": [
+        "resize",
+        "denoise",
+        "brightness_contrast"
+      ],
+      "status": "success",
+      "original_sha256": "e628a61b3711abbd122535d64fdfeeaa5a756610166758495dd6bc0ad77f330f",
+      "reused_existing_output": false,
+      "warnings": []
+    }
+  ],
+  "module": "preprocessing",
+  "created_utc": "2026-10-17T14:44:48+00:00",
+  "opencv_version": "4.13.0",
+  "path_base": "processed_image_path is relative to the output root (the directory containing 'metadata/'); original_image_path is relative to source_run_dir, which is itself relative to the output root",
+  "source_run_dir": ".",
+  "source_extraction_status": "success",
+  "source_video": "sample_scene.avi",
+  "source_video_id": "VID_7A73A72224E3",
+  "reused_frame_count": 0,
+  "warnings": []
+}

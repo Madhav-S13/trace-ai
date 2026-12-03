@@ -1,0 +1,3 @@
+# Runtime dependencies for TRACE-AI Module 1 (frame extraction)
+opencv-python-headless>=4.8,<5
+numpy>=1.24

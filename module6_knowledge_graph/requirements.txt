@@ -1,0 +1,3 @@
+# TRACE-AI Module 6 (knowledge graph). Building and querying use only the Python standard library.
+# numpy is needed only for the optional, off-by-default candidate matching (read-only access to embeddings.npy).
+numpy>=1.24

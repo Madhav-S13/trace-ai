@@ -1,0 +1,13 @@
+{
+  "_comment": "ILLUSTRATIVE FORMAT ONLY. The IDs and names below are placeholders to show the file layout; they describe no real camera. Replace them with your own camera and location information, or do not supply this file at all.",
+  "schema_version": "1.0",
+  "locations": [
+    {"location_id": "EXAMPLE_LOCATION_01", "name": "EXAMPLE location (replace)", "description": "placeholder"}
+  ],
+  "cameras": [
+    {"camera_id": "EXAMPLE_CAM_01", "name": "EXAMPLE camera (replace)", "location_id": "EXAMPLE_LOCATION_01"}
+  ],
+  "videos": [
+    {"source_video_id": "VID_DF3F6DDF858C", "camera_id": "EXAMPLE_CAM_01"}
+  ]
+}

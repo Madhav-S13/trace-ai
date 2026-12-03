@@ -1,0 +1,187 @@
+{
+  "schema_version": "1.0",
+  "run_id": "sample_run",
+  "source_preprocessing_manifest": "metadata/preprocessing_manifest.json",
+  "detector_name": "HaarCascade-STANDIN(test-only)",
+  "detector_version": "haarcascade_frontalface_default; OpenCV 4.13.0",
+  "detector_config": {
+    "model_file": "haarcascade_frontalface_default.xml",
+    "note": "test stand-in; confidence fixed at 1.0 (Haar provides none)",
+    "scaleFactor": 1.1,
+    "minNeighbors": 5,
+    "minSize": [
+      30,
+      30
+    ],
+    "confidence_threshold": 0.7,
+    "min_face_size": 20,
+    "crop_padding_ratio": 0.15,
+    "device": "cpu",
+    "image_format": "jpg",
+    "jpeg_quality": 95,
+    "bbox_convention": "[x_min, y_min, x_max, y_max], pixels in the processed image, origin top-left, max values exclusive",
+    "batch_size": 1
+  },
+  "processing_status": "complete",
+  "input_frame_count": 3,
+  "frames_processed": 3,
+  "total_faces_detected": 3,
+  "frames": [
+    {
+      "frame_id": "FRAME_000000",
+      "source_frame_index": 0,
+      "timestamp_ms": 0,
+      "processed_image_path": "preprocessed/frame_000000.jpg",
+      "status": "success",
+      "detections": [
+        {
+          "detection_id": "DET_000000",
+          "face_crop_path": "faces/DET_000000.jpg",
+          "bbox_xyxy": [
+            176,
+            65,
+            273,
+            162
+          ],
+          "confidence": 1.0,
+          "crop_width": 127,
+          "crop_height": 127,
+          "crop_bbox_xyxy": [
+            161,
+            50,
+            288,
+            177
+          ],
+          "landmarks_xy": null,
+          "bbox_xyxy_original_frame": [
+            176.0,
+            65.0,
+            273.0,
+            162.0
+          ]
+        }
+      ],
+      "original_image_path": "frames/frame_000000.jpg",
+      "image_width": 1024,
+      "image_height": 512,
+      "original_width": 1024,
+      "original_height": 512,
+      "num_detections": 1,
+      "rejected": {
+        "invalid": 0,
+        "below_confidence": 0,
+        "below_min_size": 0
+      }
+    },
+    {
+      "frame_id": "FRAME_000001",
+      "source_frame_index": 2,
+      "timestamp_ms": 1000,
+      "processed_image_path": "preprocessed/frame_000002.jpg",
+      "status": "success",
+      "detections": [],
+      "original_image_path": "frames/frame_000002.jpg",
+      "image_width": 1024,
+      "image_height": 512,
+      "original_width": 1024,
+      "original_height": 512,
+      "num_detections": 0,
+      "rejected": {
+        "invalid": 0,
+        "below_confidence": 0,
+        "below_min_size": 0
+      }
+    },
+    {
+      "frame_id": "FRAME_000002",
+      "source_frame_index": 4,
+      "timestamp_ms": 2000,
+      "processed_image_path": "preprocessed/frame_000004.jpg",
+      "status": "success",
+      "detections": [
+        {
+          "detection_id": "DET_000001",
+          "face_crop_path": "faces/DET_000001.jpg",
+          "bbox_xyxy": [
+            176,
+            66,
+            272,
+            162
+          ],
+          "confidence": 1.0,
+          "crop_width": 126,
+          "crop_height": 126,
+          "crop_bbox_xyxy": [
+            161,
+            51,
+            287,
+            177
+          ],
+          "landmarks_xy": null,
+          "bbox_xyxy_original_frame": [
+            176.0,
+            66.0,
+            272.0,
+            162.0
+          ]
+        },
+        {
+          "detection_id": "DET_000002",
+          "face_crop_path": "faces/DET_000002.jpg",
+          "bbox_xyxy": [
+            750,
+            66,
+            848,
+            164
+          ],
+          "confidence": 1.0,
+          "crop_width": 128,
+          "crop_height": 128,
+          "crop_bbox_xyxy": [
+            735,
+            51,
+            863,
+            179
+          ],
+          "landmarks_xy": null,
+          "bbox_xyxy_original_frame": [
+            750.0,
+            66.0,
+            848.0,
+            164.0
+          ]
+        }
+      ],
+      "original_image_path": "frames/frame_000004.jpg",
+      "image_width": 1024,
+      "image_height": 512,
+      "original_width": 1024,
+      "original_height": 512,
+      "num_detections": 2,
+      "rejected": {
+        "invalid": 0,
+        "below_confidence": 0,
+        "below_min_size": 0
+      }
+    }
+  ],
+  "module": "face_detection",
+  "created_utc": "2026-10-24T13:33:14+00:00",
+  "opencv_version": "4.13.0",
+  "bbox_coordinate_space": "processed_image_pixels",
+  "bbox_convention": "[x_min, y_min, x_max, y_max], pixels in the processed image, origin top-left, max values exclusive",
+  "source_run_dir": ".",
+  "source_processing_status": "complete",
+  "source_video": "sample_scene.avi",
+  "source_video_id": "VID_DF3F6DDF858C",
+  "frames_failed": 0,
+  "frames_skipped": 0,
+  "frames_with_faces": 2,
+  "frames_without_faces": 1,
+  "rejected_totals": {
+    "invalid": 0,
+    "below_confidence": 0,
+    "below_min_size": 0
+  },
+  "warnings": []
+}

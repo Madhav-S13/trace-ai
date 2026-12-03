@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "run_id": "sample_run",
+  "built_utc": "2026-11-04T05:58:13+00:00",
+  "indexing_status": "complete",
+  "total_frames": 3,
+  "frames_with_detections": 2,
+  "frames_by_detection_status": {
+    "success": 3
+  },
+  "total_detections": 3,
+  "orphan_observations": 0,
+  "total_evidence_records": 3,
+  "embedded_detections": 3,
+  "clustered_detections": 2,
+  "unassigned_detections": 1,
+  "not_embedded_detections": 0,
+  "embedding_status_counts": {
+    "success": 3,
+    "failed": 0,
+    "skipped": 0,
+    "missing": 0
+  },
+  "failed_or_missing_evidence_references": {
+    "records_with_reference_errors": 0,
+    "distinct_missing_files": 0,
+    "missing_files": []
+  },
+  "evidence_validation": {
+    "valid": 3,
+    "warning": 0,
+    "invalid": 0
+  },
+  "cluster_count": 1,
+  "clusters": [
+    {
+      "cluster_id": "U01",
+      "member_count": 2,
+      "first_observed_timestamp_ms": 0,
+      "last_observed_timestamp_ms": 2000,
+      "distinct_frame_count": 2,
+      "quality_flags": []
+    }
+  ],
+  "validation": {
+    "error_count": 0,
+    "warning_count": 0,
+    "issues_by_code": {}
+  },
+  "declared_vs_computed": {
+    "declared_in_source_manifests": {
+      "detection_manifest": {
+        "input_frame_count": 3,
+        "frames_processed": 3,
+        "total_faces_detected": 3
+      },
+      "clustering_manifest": {
+        "input_detection_count": 3,
+        "valid_embedding_count": 3,
+        "failed_embedding_count": 0,
+        "cluster_count": 1,
+        "noise_observation_count": 1
+      }
+    },
+    "mismatches": [],
+    "note": "all counts above are computed from the evidence records; declared values are shown for comparison only"
+  },
+  "provisional_notice": "Cluster IDs are provisional anonymous groups of visually similar face observations from one run. They are not verified identities, and observation times do not prove continuous presence or movement."
+}

@@ -1,0 +1,4 @@
+# Runtime dependencies for TRACE-AI Module 5 (evidence indexing).
+# Querying an index needs only the Python standard library; building one reads image sizes (OpenCV) and .npy headers (NumPy).
+opencv-python-headless>=4.8,<5
+numpy>=1.24

@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+  <key id="n_type" for="node" attr.name="type" attr.type="string" />
+  <key id="n_label" for="node" attr.name="label" attr.type="string" />
+  <key id="n_attrs" for="node" attr.name="attributes_json" attr.type="string" />
+  <key id="e_relation" for="edge" attr.name="relation" attr.type="string" />
+  <key id="e_class" for="edge" attr.name="evidence_class" attr.type="string" />
+  <key id="e_id" for="edge" attr.name="edge_id" attr.type="string" />
+  <key id="e_rule" for="edge" attr.name="rule" attr.type="string" />
+  <key id="e_directed" for="edge" attr.name="directed_semantics" attr.type="string" />
+  <key id="e_attrs" for="edge" attr.name="attributes_json" attr.type="string" />
+  <graph id="sample_run" edgedefault="directed">
+    <node id="Video:VID_DF3F6DDF858C">
+      <data key="n_type">Video</data>
+      <data key="n_label">Video VID_DF3F6DDF858C</data>
+      <data key="n_attrs">{"reported_duration_ms": 3000, "source_video_id": "VID_DF3F6DDF858C", "source_video_path": "sample_scene.avi", "timestamp_basis": "nominal: round_half_up(source_frame_index * 1000 / video_fps) using container FPS metadata; not an exact capture time; assumes constant frame rate", "video_fps": 2.0, "video_frame_count": 6, "video_height": 512, "video_width": 1024}</data>
+    </node>
+    <node id="Frame:sample_run:FRAME_000000">
+      <data key="n_type">Frame</data>
+      <data key="n_label">FRAME_000000 @ 0 ms</data>
+      <data key="n_attrs">{"detection_count": 1, "detection_status": "success", "extraction_status": "extracted", "frame_id": "FRAME_000000", "original_frame_path": "../sample_run/frames/frame_000000.jpg", "preprocessing_status": "success", "processed_image_path": "../sample_run/preprocessed/frame_000000.jpg", "source_frame_index": 0, "timestamp_ms": 0}</data>
+    </node>
+    <node id="Frame:sample_run:FRAME_000001">
+      <data key="n_type">Frame</data>
+      <data key="n_label">FRAME_000001 @ 1000 ms</data>
+      <data key="n_attrs">{"detection_count": 0, "detection_status": "success", "extraction_status": "extracted", "frame_id": "FRAME_000001", "original_frame_path": "../sample_run/frames/frame_000002.jpg", "preprocessing_status": "success", "processed_image_path": "../sample_run/preprocessed/frame_000002.jpg", "source_frame_index": 2, "timestamp_ms": 1000}</data>
+    </node>
+    <node id="Frame:sample_run:FRAME_000002">
+      <data key="n_type">Frame</data>
+      <data key="n_label">FRAME_000002 @ 2000 ms</data>
+      <data key="n_attrs">{"detection_count": 2, "detection_status": "success", "extraction_status": "extracted", "frame_id": "FRAME_000002", "original_frame_path": "../sample_run/frames/frame_000004.jpg", "preprocessing_status": "success", "processed_image_path": "../sample_run/preprocessed/frame_000004.jpg", "source_frame_index": 4, "timestamp_ms": 2000}</data>
+    </node>
+    <node id="Observation:sample_run:DET_000000">
+      <data key="n_type">Observation</data>
+      <data key="n_label">DET_000000 @ 0 ms</data>
+      <data key="n_attrs">{"bbox_xyxy": [176, 65, 273, 162], "cluster_membership_status": "clustered", "detection_confidence": 1.0, "detection_id": "DET_000000", "embedding_status": "success", "evidence_validation_status": "valid", "face_crop_path": "../sample_run/faces/DET_000000.jpg", "frame_id": "FRAME_000000", "issue_codes": [], "record_id": "EV_000000", "source_frame_index": 0, "timestamp_ms": 0}</data>
+    </node>
+    <node id="Observation:sample_run:DET_000001">
+      <data key="n_type">Observation</data>
+      <data key="n_label">DET_000001 @ 2000 ms</data>
+      <data key="n_attrs">{"bbox_xyxy": [176, 66, 272, 162], "cluster_membership_status": "clustered", "detection_confidence": 1.0, "detection_id": "DET_000001", "embedding_status": "success", "evidence_validation_status": "valid", "face_crop_path": "../sample_run/faces/DET_000001.jpg", "frame_id": "FRAME_000002", "issue_codes": [], "record_id": "EV_000001", "source_frame_index": 4, "timestamp_ms": 2000}</data>
+    </node>
+    <node id="Observation:sample_run:DET_000002">
+      <data key="n_type">Observation</data>
+      <data key="n_label">DET_000002 @ 2000 ms</data>
+      <data key="n_attrs">{"bbox_xyxy": [750, 66, 848, 164], "cluster_membership_status": "unassigned", "detection_confidence": 1.0, "detection_id": "DET_000002", "embedding_status": "success", "evidence_validation_status": "valid", "face_crop_path": "../sample_run/faces/DET_000002.jpg", "frame_id": "FRAME_000002", "issue_codes": [], "record_id": "EV_000002", "source_frame_index": 4, "timestamp_ms": 2000}</data>
+    </node>
+    <node id="AnonymousPerson:sample_run:U01">
+      <data key="n_type">AnonymousPerson</data>
+      <data key="n_label">Provisional cluster U01</data>
+      <data key="n_attrs">{"cluster_id": "U01", "distinct_frame_count": 2, "first_observed_timestamp_ms": 0, "last_observed_timestamp_ms": 2000, "member_count": 2, "note": "provisional group of visually similar faces; not a verified identity", "provisional": true, "quality_flags": []}</data>
+    </node>
+    <node id="Camera:EXAMPLE_CAM_01">
+      <data key="n_type">Camera</data>
+      <data key="n_label">EXAMPLE camera (replace)</data>
+      <data key="n_attrs">{"camera_id": "EXAMPLE_CAM_01", "description": null, "name": "EXAMPLE camera (replace)"}</data>
+    </node>
+    <node id="Location:EXAMPLE_LOCATION_01">
+      <data key="n_type">Location</data>
+      <data key="n_label">EXAMPLE location (replace)</data>
+      <data key="n_attrs">{"description": "placeholder", "location_id": "EXAMPLE_LOCATION_01", "name": "EXAMPLE location (replace)"}</data>
+    </node>
+    <node id="Event:EXAMPLE_EVENT_01">
+      <data key="n_type">Event</data>
+      <data key="n_label">EXAMPLE annotation (replace with your own description)</data>
+      <data key="n_attrs">{"annotated_by": "example", "description": "placeholder", "end_ms": 2000, "event_id": "EXAMPLE_EVENT_01", "label": "EXAMPLE annotation (replace with your own description)", "notes": "cluster_ids and detection_ids are optional; without them the event is linked to frames by time range only", "source_video_id": null, "start_ms": 0}</data>
+    </node>
+    <edge id="EDGE_b8cc5ec70fca" source="Video:VID_DF3F6DDF858C" target="Frame:sample_run:FRAME_000000">
+      <data key="e_relation">CONTAINS_FRAME</data>
+      <data key="e_class">observed</data>
+      <data key="e_id">EDGE_b8cc5ec70fca</data>
+      <data key="e_rule">frame listed in the evidence index</data>
+      <data key="e_directed">true</data>
+      <data key="e_attrs">{}</data>
+    </edge>
+    <edge id="EDGE_9dced97b1739" source="Video:VID_DF3F6DDF858C" target="Frame:sample_run:FRAME_000001">
+      <data key="e_relation">CONTAINS_FRAME</data>
+      <data key="e_class">observed</data>
+      <data key="e_id">EDGE_9dced97b1739</data>
+      <data key="e_rule">frame listed in the evidence index</data>
+      <data key="e_directed">true</data>
+      <data key="e_attrs">{}</data>
+    </edge>
+    <edge id="EDGE_22cfcdac36f5" source="Video:VID_DF3F6DDF858C" target="Frame:sample_run:FRAME_000002">
+      <data key="e_relation">CONTAINS_FRAME</data>
+      <data key="e_class">observed</data>
+      <data key="e_id">EDGE_22cfcdac36f5</data>
+      <data key="e_rule">frame listed in the evidence index</data>
+      <data key="e_directed">true</data>
+      <data key="e_attrs">{}</data>
+    </edge>
+    <edge id="EDGE_9dfef2bf33ec" source="Frame:sample_run:FRAME_000000" target="Observation:sample_run:DET_000000">
+      <data key="e_relation">HAS_OBSERVATION</data>
+      <data key="e_class">observed</data>
+      <data key="e_id">EDGE_9dfef2bf33ec</data>
+      <data key="e_rule">detection recorded in this frame</data>
+      <data key="e_directed">true</data>
+      <data key="e_attrs">{}</data>
+    </edge>
+    <edge id="EDGE_6b6ce8a8ee51" source="Frame:sample_run:FRAME_000002" target="Observation:sample_run:DET_000001">
+      <data key="e_relation">HAS_OBSERVATION</data>
+      <data key="e_class">observed</data>
+      <data key="e_id">EDGE_6b6ce8a8ee51</data>
+      <data key="e_rule">detection recorded in this frame</data>
+      <data key="e_directed">true</data>
+      <data key="e_attrs">{}</data>
+    </edge>
+    <edge id="EDGE_86f6c97e4381" source="Frame:sample_run:FRAME_000002" target="Observation:sample_run:DET_000002">
+      <data key="e_relation">HAS_OBSERVATION</data>
+      <data key="e_class">observed</data>
+      <data key="e_id">EDGE_86f6c97e4381</data>
+      <data key="e_rule">detection recorded in this frame</data>
+      <data key="e_directed">true</data>
+      <data key="e_attrs">{}</data>
+    </edge>
+    <edge id="EDGE_aff9a9fba83c" source="Observation:sample_run:DET_000000" target="AnonymousPerson:sample_run:U01">
+      <data key="e_relation">OBSERVED_AS</data>
+      <data key="e_class">inferred</data>
+      <data key="e_id">EDGE_aff9a9fba83c</data>
+      <data key="e_rule">cluster_membership_from_module_4</data>
+      <data key="e_directed">true</data>
+      <data key="e_attrs">{"cluster_similarity": 0.999394, "evidence_validation_status": "valid"}</data>
+    </edge>
+    <edge id="EDGE_c98083e3593f" source="Observation:sample_run:DET_000001" target="AnonymousPerson:sample_run:U01">
+      <data key="e_relation">OBSERVED_AS</data>
+      <data key="e_class">inferred</data>
+      <data key="e_id">EDGE_c98083e3593f</data>
+      <data key="e_rule">cluster_membership_from_module_4</data>
+      <data key="e_directed">true</data>
+      <data key="e_attrs">{"cluster_similarity": 0.999394, "evidence_validation_status": "valid"}</data>
+    </edge>
+    <edge id="EDGE_c37904855a41" source="Frame:sample_run:FRAME_000000" target="Frame:sample_run:FRAME_000001">
+      <data key="e_relation">PRECEDES</data>
+      <data key="e_class">inferred</data>
+      <data key="e_id">EDGE_c37904855a41</data>
+      <data key="e_rule">adjacent_in_extracted_frame_order</data>
+      <data key="e_directed">true</data>
+      <data key="e_attrs">{"gap_ms": 1000, "gap_source_frames": 2}</data>
+    </edge>
+    <edge id="EDGE_d2385c210bb1" source="Frame:sample_run:FRAME_000001" target="Frame:sample_run:FRAME_000002">
+      <data key="e_relation">PRECEDES</data>
+      <data key="e_class">inferred</data>
+      <data key="e_id">EDGE_d2385c210bb1</data>
+      <data key="e_rule">adjacent_in_extracted_frame_order</data>
+      <data key="e_directed">true</data>
+      <data key="e_attrs">{"gap_ms": 1000, "gap_source_frames": 2}</data>
+    </edge>
+    <edge id="EDGE_8671d7bd98b2" source="Observation:sample_run:DET_000000" target="Camera:EXAMPLE_CAM_01">
+      <data key="e_relation">OBSERVED_BY_CAMERA</data>
+      <data key="e_class">inferred</data>
+      <data key="e_id">EDGE_8671d7bd98b2</data>
+      <data key="e_rule">video_mapped_to_camera_in_supplied_metadata</data>
+      <data key="e_directed">true</data>
+      <data key="e_attrs">{}</data>
+    </edge>
+    <edge id="EDGE_c47573224ec9" source="Observation:sample_run:DET_000001" target="Camera:EXAMPLE_CAM_01">
+      <data key="e_relation">OBSERVED_BY_CAMERA</data>
+      <data key="e_class">inferred</data>
+      <data key="e_id">EDGE_c47573224ec9</data>
+      <data key="e_rule">video_mapped_to_camera_in_supplied_metadata</data>
+      <data key="e_directed">true</data>
+      <data key="e_attrs">{}</data>
+    </edge>
+    <edge id="EDGE_1e67a9095f6c" source="Observation:sample_run:DET_000002" target="Camera:EXAMPLE_CAM_01">
+      <data key="e_relation">OBSERVED_BY_CAMERA</data>
+      <data key="e_class">inferred</data>
+      <data key="e_id">EDGE_1e67a9095f6c</data>
+      <data key="e_rule">video_mapped_to_camera_in_supplied_metadata</data>
+      <data key="e_directed">true</data>
+      <data key="e_attrs">{}</data>
+    </edge>
+    <edge id="EDGE_9f404545cb21" source="Camera:EXAMPLE_CAM_01" target="Location:EXAMPLE_LOCATION_01">
+      <data key="e_relation">LOCATED_AT</data>
+      <data key="e_class">observed</data>
+      <data key="e_id">EDGE_9f404545cb21</data>
+      <data key="e_rule">stated_in_camera_metadata</data>
+      <data key="e_directed">true</data>
+      <data key="e_attrs">{}</data>
+    </edge>
+    <edge id="EDGE_a34ce56aee12" source="AnonymousPerson:sample_run:U01" target="Event:EXAMPLE_EVENT_01">
+      <data key="e_relation">ASSOCIATED_WITH_EVENT</data>
+      <data key="e_class">observed</data>
+      <data key="e_id">EDGE_a34ce56aee12</data>
+      <data key="e_rule">named_explicitly_in_annotation</data>
+      <data key="e_directed">true</data>
+      <data key="e_attrs">{"basis": "annotation_cluster_ids"}</data>
+    </edge>
+    <edge id="EDGE_31f3aabe152f" source="Frame:sample_run:FRAME_000000" target="Event:EXAMPLE_EVENT_01">
+      <data key="e_relation">ASSOCIATED_WITH_EVENT</data>
+      <data key="e_class">inferred</data>
+      <data key="e_id">EDGE_31f3aabe152f</data>
+      <data key="e_rule">frame_time_inside_annotated_range</data>
+      <data key="e_directed">true</data>
+      <data key="e_attrs">{"basis": "time_overlap"}</data>
+    </edge>
+    <edge id="EDGE_ade358c11843" source="Frame:sample_run:FRAME_000001" target="Event:EXAMPLE_EVENT_01">
+      <data key="e_relation">ASSOCIATED_WITH_EVENT</data>
+      <data key="e_class">inferred</data>
+      <data key="e_id">EDGE_ade358c11843</data>
+      <data key="e_rule">frame_time_inside_annotated_range</data>
+      <data key="e_directed">true</data>
+      <data key="e_attrs">{"basis": "time_overlap"}</data>
+    </edge>
+    <edge id="EDGE_3413fb0dddbd" source="Frame:sample_run:FRAME_000002" target="Event:EXAMPLE_EVENT_01">
+      <data key="e_relation">ASSOCIATED_WITH_EVENT</data>
+      <data key="e_class">inferred</data>
+      <data key="e_id">EDGE_3413fb0dddbd</data>
+      <data key="e_rule">frame_time_inside_annotated_range</data>
+      <data key="e_directed">true</data>
+      <data key="e_attrs">{"basis": "time_overlap"}</data>
+    </edge>
+  </graph>
+</graphml>

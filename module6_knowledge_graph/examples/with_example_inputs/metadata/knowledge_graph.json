@@ -1,0 +1,937 @@
+{
+  "schema_version": "1.0",
+  "module": "knowledge_graph",
+  "run_id": "sample_run",
+  "built_utc": "2026-11-25T06:39:34+00:00",
+  "graph_status": "complete",
+  "path_base": "paths in node attributes are relative to the graph root (the directory that contains metadata/)",
+  "source": {
+    "evidence_index": {
+      "path": "../sample_run/metadata/evidence_index.json",
+      "sha256": "0937dc1cc0fd9b09b33b2949a13d6e1c068b830705bc86075b19eb039a712a35",
+      "indexing_status": "complete",
+      "built_utc": "2026-11-04T05:58:13+00:00",
+      "run_id": "sample_run"
+    },
+    "camera_metadata": {
+      "path": "../camera_metadata.example.json",
+      "sha256": "e41510a0d2dbc6ee5dc31c63c6b80b68098a0eb64c20652a2f7782a4745e86d5"
+    },
+    "event_annotations": {
+      "path": "../event_annotations.example.json",
+      "sha256": "f61df02254bc0b09e20ec4951af7c4e2d593b53c2aa5e60f7e5984c973cdb380"
+    }
+  },
+  "graph_model": {
+    "node_types": [
+      "Video",
+      "Frame",
+      "Observation",
+      "AnonymousPerson",
+      "Camera",
+      "Location",
+      "Event"
+    ],
+    "relations": {
+      "CONTAINS_FRAME": {
+        "endpoints": [
+          [
+            "Video",
+            "Frame"
+          ]
+        ],
+        "evidence_class": "observed",
+        "directed": true,
+        "created": "always",
+        "description": "The evidence index lists this extracted frame as belonging to the video."
+      },
+      "HAS_OBSERVATION": {
+        "endpoints": [
+          [
+            "Frame",
+            "Observation"
+          ]
+        ],
+        "evidence_class": "observed",
+        "directed": true,
+        "created": "always",
+        "description": "A face detection was recorded in this frame."
+      },
+      "OBSERVED_AS": {
+        "endpoints": [
+          [
+            "Observation",
+            "AnonymousPerson"
+          ]
+        ],
+        "evidence_class": "inferred",
+        "directed": true,
+        "created": "always, for clustered observations only",
+        "description": "Module 4 assigned the observation to a provisional cluster (DBSCAN on cosine distance). An algorithmic grouping of similar faces, not an identity."
+      },
+      "PRECEDES": {
+        "endpoints": [
+          [
+            "Frame",
+            "Frame"
+          ]
+        ],
+        "evidence_class": "inferred",
+        "directed": true,
+        "created": "always",
+        "description": "Adjacent in the video's extracted-frame order (earlier -> next). Says nothing about movement or about what happens between frames."
+      },
+      "OBSERVED_BY_CAMERA": {
+        "endpoints": [
+          [
+            "Observation",
+            "Camera"
+          ]
+        ],
+        "evidence_class": "inferred",
+        "directed": true,
+        "created": "only with camera metadata",
+        "description": "The observation's video is mapped to this camera in the camera metadata you supplied."
+      },
+      "LOCATED_AT": {
+        "endpoints": [
+          [
+            "Camera",
+            "Location"
+          ]
+        ],
+        "evidence_class": "observed",
+        "directed": true,
+        "created": "only with camera metadata",
+        "description": "Stated by the camera metadata you supplied."
+      },
+      "ASSOCIATED_WITH_EVENT": {
+        "endpoints": [
+          [
+            "Frame",
+            "Event"
+          ],
+          [
+            "Observation",
+            "Event"
+          ],
+          [
+            "AnonymousPerson",
+            "Event"
+          ]
+        ],
+        "evidence_class": {
+          "time_overlap": "inferred",
+          "annotation_detection_ids": "observed",
+          "annotation_cluster_ids": "observed"
+        },
+        "directed": true,
+        "created": "only with event annotations",
+        "description": "Frame -> Event: the frame time lies inside the annotated range (does not imply involvement). Observation/AnonymousPerson -> Event: the annotation names that detection or cluster explicitly."
+      },
+      "POSSIBLY_SAME_PERSON_AS": {
+        "endpoints": [
+          [
+            "AnonymousPerson",
+            "AnonymousPerson"
+          ]
+        ],
+        "evidence_class": "uncertain",
+        "directed": false,
+        "created": "only when candidate matching is enabled",
+        "description": "Candidate only: centroid similarity of two provisional clusters that never share a frame. Not evidence of identity; clusters are never merged."
+      }
+    },
+    "evidence_classes": {
+      "observed": "stated verbatim by an input file",
+      "inferred": "produced by a deterministic rule from those inputs",
+      "uncertain": "a candidate that is not established"
+    }
+  },
+  "counts": {
+    "nodes": 11,
+    "edges": 18,
+    "nodes_by_type": {
+      "Video": 1,
+      "Frame": 3,
+      "Observation": 3,
+      "AnonymousPerson": 1,
+      "Camera": 1,
+      "Location": 1,
+      "Event": 1
+    },
+    "edges_by_relation": {
+      "CONTAINS_FRAME": 3,
+      "HAS_OBSERVATION": 3,
+      "OBSERVED_AS": 2,
+      "PRECEDES": 2,
+      "OBSERVED_BY_CAMERA": 3,
+      "LOCATED_AT": 1,
+      "ASSOCIATED_WITH_EVENT": 4
+    },
+    "edges_by_evidence_class": {
+      "inferred": 10,
+      "observed": 8
+    }
+  },
+  "validation": {
+    "error_count": 0,
+    "warning_count": 0,
+    "issues": []
+  },
+  "not_supported": [
+    "Movement, paths or trajectories: not inferred. Timestamps alone, without camera and location topology, cannot support them.",
+    "Cross-video or cross-camera relationships: not created. One evidence index describes one run and one video.",
+    "Identity: AnonymousPerson nodes are provisional clusters; no relationship asserts that a cluster is a particular person.",
+    "Wall-clock time: timestamps are nominal offsets from the start of the video, not capture times.",
+    "POSSIBLY_SAME_PERSON_AS: candidate matching is disabled. Clusters are never merged."
+  ],
+  "provisional_notice": "AnonymousPerson nodes are provisional groups of visually similar face observations from one run. They are not verified identities. A relationship in this graph shows what evidence supports it; it does not prove identity, presence, movement or causality.",
+  "nodes": [
+    {
+      "id": "Video:VID_DF3F6DDF858C",
+      "type": "Video",
+      "label": "Video VID_DF3F6DDF858C",
+      "attributes": {
+        "source_video_id": "VID_DF3F6DDF858C",
+        "source_video_path": "sample_scene.avi",
+        "video_fps": 2.0,
+        "video_width": 1024,
+        "video_height": 512,
+        "video_frame_count": 6,
+        "reported_duration_ms": 3000,
+        "timestamp_basis": "nominal: round_half_up(source_frame_index * 1000 / video_fps) using container FPS metadata; not an exact capture time; assumes constant frame rate"
+      },
+      "provenance": {
+        "source": "evidence_index",
+        "file": "../sample_run/metadata/evidence_index.json"
+      }
+    },
+    {
+      "id": "Frame:sample_run:FRAME_000000",
+      "type": "Frame",
+      "label": "FRAME_000000 @ 0 ms",
+      "attributes": {
+        "frame_id": "FRAME_000000",
+        "source_frame_index": 0,
+        "timestamp_ms": 0,
+        "original_frame_path": "../sample_run/frames/frame_000000.jpg",
+        "processed_image_path": "../sample_run/preprocessed/frame_000000.jpg",
+        "extraction_status": "extracted",
+        "preprocessing_status": "success",
+        "detection_status": "success",
+        "detection_count": 1
+      },
+      "provenance": {
+        "source": "evidence_index",
+        "file": "../sample_run/metadata/evidence_index.json"
+      }
+    },
+    {
+      "id": "Frame:sample_run:FRAME_000001",
+      "type": "Frame",
+      "label": "FRAME_000001 @ 1000 ms",
+      "attributes": {
+        "frame_id": "FRAME_000001",
+        "source_frame_index": 2,
+        "timestamp_ms": 1000,
+        "original_frame_path": "../sample_run/frames/frame_000002.jpg",
+        "processed_image_path": "../sample_run/preprocessed/frame_000002.jpg",
+        "extraction_status": "extracted",
+        "preprocessing_status": "success",
+        "detection_status": "success",
+        "detection_count": 0
+      },
+      "provenance": {
+        "source": "evidence_index",
+        "file": "../sample_run/metadata/evidence_index.json"
+      }
+    },
+    {
+      "id": "Frame:sample_run:FRAME_000002",
+      "type": "Frame",
+      "label": "FRAME_000002 @ 2000 ms",
+      "attributes": {
+        "frame_id": "FRAME_000002",
+        "source_frame_index": 4,
+        "timestamp_ms": 2000,
+        "original_frame_path": "../sample_run/frames/frame_000004.jpg",
+        "processed_image_path": "../sample_run/preprocessed/frame_000004.jpg",
+        "extraction_status": "extracted",
+        "preprocessing_status": "success",
+        "detection_status": "success",
+        "detection_count": 2
+      },
+      "provenance": {
+        "source": "evidence_index",
+        "file": "../sample_run/metadata/evidence_index.json"
+      }
+    },
+    {
+      "id": "Observation:sample_run:DET_000000",
+      "type": "Observation",
+      "label": "DET_000000 @ 0 ms",
+      "attributes": {
+        "detection_id": "DET_000000",
+        "record_id": "EV_000000",
+        "frame_id": "FRAME_000000",
+        "source_frame_index": 0,
+        "timestamp_ms": 0,
+        "face_crop_path": "../sample_run/faces/DET_000000.jpg",
+        "bbox_xyxy": [
+          176,
+          65,
+          273,
+          162
+        ],
+        "detection_confidence": 1.0,
+        "embedding_status": "success",
+        "cluster_membership_status": "clustered",
+        "evidence_validation_status": "valid",
+        "issue_codes": []
+      },
+      "provenance": {
+        "source": "evidence_index",
+        "file": "../sample_run/metadata/evidence_index.json",
+        "record_id": "EV_000000"
+      }
+    },
+    {
+      "id": "Observation:sample_run:DET_000001",
+      "type": "Observation",
+      "label": "DET_000001 @ 2000 ms",
+      "attributes": {
+        "detection_id": "DET_000001",
+        "record_id": "EV_000001",
+        "frame_id": "FRAME_000002",
+        "source_frame_index": 4,
+        "timestamp_ms": 2000,
+        "face_crop_path": "../sample_run/faces/DET_000001.jpg",
+        "bbox_xyxy": [
+          176,
+          66,
+          272,
+          162
+        ],
+        "detection_confidence": 1.0,
+        "embedding_status": "success",
+        "cluster_membership_status": "clustered",
+        "evidence_validation_status": "valid",
+        "issue_codes": []
+      },
+      "provenance": {
+        "source": "evidence_index",
+        "file": "../sample_run/metadata/evidence_index.json",
+        "record_id": "EV_000001"
+      }
+    },
+    {
+      "id": "Observation:sample_run:DET_000002",
+      "type": "Observation",
+      "label": "DET_000002 @ 2000 ms",
+      "attributes": {
+        "detection_id": "DET_000002",
+        "record_id": "EV_000002",
+        "frame_id": "FRAME_000002",
+        "source_frame_index": 4,
+        "timestamp_ms": 2000,
+        "face_crop_path": "../sample_run/faces/DET_000002.jpg",
+        "bbox_xyxy": [
+          750,
+          66,
+          848,
+          164
+        ],
+        "detection_confidence": 1.0,
+        "embedding_status": "success",
+        "cluster_membership_status": "unassigned",
+        "evidence_validation_status": "valid",
+        "issue_codes": []
+      },
+      "provenance": {
+        "source": "evidence_index",
+        "file": "../sample_run/metadata/evidence_index.json",
+        "record_id": "EV_000002"
+      }
+    },
+    {
+      "id": "AnonymousPerson:sample_run:U01",
+      "type": "AnonymousPerson",
+      "label": "Provisional cluster U01",
+      "attributes": {
+        "cluster_id": "U01",
+        "provisional": true,
+        "member_count": 2,
+        "first_observed_timestamp_ms": 0,
+        "last_observed_timestamp_ms": 2000,
+        "distinct_frame_count": 2,
+        "quality_flags": [],
+        "note": "provisional group of visually similar faces; not a verified identity"
+      },
+      "provenance": {
+        "source": "evidence_index",
+        "file": "../sample_run/metadata/evidence_index.json"
+      }
+    },
+    {
+      "id": "Camera:EXAMPLE_CAM_01",
+      "type": "Camera",
+      "label": "EXAMPLE camera (replace)",
+      "attributes": {
+        "camera_id": "EXAMPLE_CAM_01",
+        "name": "EXAMPLE camera (replace)",
+        "description": null
+      },
+      "provenance": {
+        "source": "camera_metadata",
+        "file": "../camera_metadata.example.json"
+      }
+    },
+    {
+      "id": "Location:EXAMPLE_LOCATION_01",
+      "type": "Location",
+      "label": "EXAMPLE location (replace)",
+      "attributes": {
+        "location_id": "EXAMPLE_LOCATION_01",
+        "name": "EXAMPLE location (replace)",
+        "description": "placeholder"
+      },
+      "provenance": {
+        "source": "camera_metadata",
+        "file": "../camera_metadata.example.json"
+      }
+    },
+    {
+      "id": "Event:EXAMPLE_EVENT_01",
+      "type": "Event",
+      "label": "EXAMPLE annotation (replace with your own description)",
+      "attributes": {
+        "event_id": "EXAMPLE_EVENT_01",
+        "label": "EXAMPLE annotation (replace with your own description)",
+        "description": "placeholder",
+        "start_ms": 0,
+        "end_ms": 2000,
+        "annotated_by": "example",
+        "notes": "cluster_ids and detection_ids are optional; without them the event is linked to frames by time range only",
+        "source_video_id": null
+      },
+      "provenance": {
+        "source": "event_annotations",
+        "file": "../event_annotations.example.json"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "edge_id": "EDGE_b8cc5ec70fca",
+      "source": "Video:VID_DF3F6DDF858C",
+      "target": "Frame:sample_run:FRAME_000000",
+      "relation": "CONTAINS_FRAME",
+      "directed": true,
+      "evidence_class": "observed",
+      "evidence": [
+        {
+          "kind": "evidence_frame",
+          "frame_id": "FRAME_000000"
+        }
+      ],
+      "provenance": {
+        "source": "evidence_index",
+        "file": "../sample_run/metadata/evidence_index.json",
+        "rule": "frame listed in the evidence index",
+        "explanation": "The evidence index lists FRAME_000000 as an extracted frame of this video."
+      },
+      "attributes": {},
+      "uncertainty": null
+    },
+    {
+      "edge_id": "EDGE_9dced97b1739",
+      "source": "Video:VID_DF3F6DDF858C",
+      "target": "Frame:sample_run:FRAME_000001",
+      "relation": "CONTAINS_FRAME",
+      "directed": true,
+      "evidence_class": "observed",
+      "evidence": [
+        {
+          "kind": "evidence_frame",
+          "frame_id": "FRAME_000001"
+        }
+      ],
+      "provenance": {
+        "source": "evidence_index",
+        "file": "../sample_run/metadata/evidence_index.json",
+        "rule": "frame listed in the evidence index",
+        "explanation": "The evidence index lists FRAME_000001 as an extracted frame of this video."
+      },
+      "attributes": {},
+      "uncertainty": null
+    },
+    {
+      "edge_id": "EDGE_22cfcdac36f5",
+      "source": "Video:VID_DF3F6DDF858C",
+      "target": "Frame:sample_run:FRAME_000002",
+      "relation": "CONTAINS_FRAME",
+      "directed": true,
+      "evidence_class": "observed",
+      "evidence": [
+        {
+          "kind": "evidence_frame",
+          "frame_id": "FRAME_000002"
+        }
+      ],
+      "provenance": {
+        "source": "evidence_index",
+        "file": "../sample_run/metadata/evidence_index.json",
+        "rule": "frame listed in the evidence index",
+        "explanation": "The evidence index lists FRAME_000002 as an extracted frame of this video."
+      },
+      "attributes": {},
+      "uncertainty": null
+    },
+    {
+      "edge_id": "EDGE_9dfef2bf33ec",
+      "source": "Frame:sample_run:FRAME_000000",
+      "target": "Observation:sample_run:DET_000000",
+      "relation": "HAS_OBSERVATION",
+      "directed": true,
+      "evidence_class": "observed",
+      "evidence": [
+        {
+          "kind": "evidence_record",
+          "record_id": "EV_000000",
+          "detection_id": "DET_000000"
+        },
+        {
+          "kind": "evidence_frame",
+          "frame_id": "FRAME_000000"
+        }
+      ],
+      "provenance": {
+        "source": "evidence_index",
+        "file": "../sample_run/metadata/evidence_index.json",
+        "rule": "detection recorded in this frame",
+        "explanation": "A face detection (DET_000000) was recorded in FRAME_000000 at 0 ms."
+      },
+      "attributes": {},
+      "uncertainty": null
+    },
+    {
+      "edge_id": "EDGE_6b6ce8a8ee51",
+      "source": "Frame:sample_run:FRAME_000002",
+      "target": "Observation:sample_run:DET_000001",
+      "relation": "HAS_OBSERVATION",
+      "directed": true,
+      "evidence_class": "observed",
+      "evidence": [
+        {
+          "kind": "evidence_record",
+          "record_id": "EV_000001",
+          "detection_id": "DET_000001"
+        },
+        {
+          "kind": "evidence_frame",
+          "frame_id": "FRAME_000002"
+        }
+      ],
+      "provenance": {
+        "source": "evidence_index",
+        "file": "../sample_run/metadata/evidence_index.json",
+        "rule": "detection recorded in this frame",
+        "explanation": "A face detection (DET_000001) was recorded in FRAME_000002 at 2000 ms."
+      },
+      "attributes": {},
+      "uncertainty": null
+    },
+    {
+      "edge_id": "EDGE_86f6c97e4381",
+      "source": "Frame:sample_run:FRAME_000002",
+      "target": "Observation:sample_run:DET_000002",
+      "relation": "HAS_OBSERVATION",
+      "directed": true,
+      "evidence_class": "observed",
+      "evidence": [
+        {
+          "kind": "evidence_record",
+          "record_id": "EV_000002",
+          "detection_id": "DET_000002"
+        },
+        {
+          "kind": "evidence_frame",
+          "frame_id": "FRAME_000002"
+        }
+      ],
+      "provenance": {
+        "source": "evidence_index",
+        "file": "../sample_run/metadata/evidence_index.json",
+        "rule": "detection recorded in this frame",
+        "explanation": "A face detection (DET_000002) was recorded in FRAME_000002 at 2000 ms."
+      },
+      "attributes": {},
+      "uncertainty": null
+    },
+    {
+      "edge_id": "EDGE_aff9a9fba83c",
+      "source": "Observation:sample_run:DET_000000",
+      "target": "AnonymousPerson:sample_run:U01",
+      "relation": "OBSERVED_AS",
+      "directed": true,
+      "evidence_class": "inferred",
+      "evidence": [
+        {
+          "kind": "evidence_record",
+          "record_id": "EV_000000",
+          "detection_id": "DET_000000"
+        },
+        {
+          "kind": "evidence_cluster",
+          "cluster_id": "U01"
+        }
+      ],
+      "provenance": {
+        "source": "evidence_index",
+        "file": "../sample_run/metadata/evidence_index.json",
+        "rule": "cluster_membership_from_module_4",
+        "method": "DBSCAN on cosine distance of face embeddings (Module 4)",
+        "explanation": "Module 4 grouped DET_000000 into provisional cluster U01 because its face embedding is similar to the others in that group. This is an algorithmic grouping, not a verified identity."
+      },
+      "attributes": {
+        "cluster_similarity": 0.999394,
+        "evidence_validation_status": "valid"
+      },
+      "uncertainty": {
+        "level": "provisional",
+        "reason": "cluster membership is an algorithmic grouping of similar faces"
+      }
+    },
+    {
+      "edge_id": "EDGE_c98083e3593f",
+      "source": "Observation:sample_run:DET_000001",
+      "target": "AnonymousPerson:sample_run:U01",
+      "relation": "OBSERVED_AS",
+      "directed": true,
+      "evidence_class": "inferred",
+      "evidence": [
+        {
+          "kind": "evidence_record",
+          "record_id": "EV_000001",
+          "detection_id": "DET_000001"
+        },
+        {
+          "kind": "evidence_cluster",
+          "cluster_id": "U01"
+        }
+      ],
+      "provenance": {
+        "source": "evidence_index",
+        "file": "../sample_run/metadata/evidence_index.json",
+        "rule": "cluster_membership_from_module_4",
+        "method": "DBSCAN on cosine distance of face embeddings (Module 4)",
+        "explanation": "Module 4 grouped DET_000001 into provisional cluster U01 because its face embedding is similar to the others in that group. This is an algorithmic grouping, not a verified identity."
+      },
+      "attributes": {
+        "cluster_similarity": 0.999394,
+        "evidence_validation_status": "valid"
+      },
+      "uncertainty": {
+        "level": "provisional",
+        "reason": "cluster membership is an algorithmic grouping of similar faces"
+      }
+    },
+    {
+      "edge_id": "EDGE_c37904855a41",
+      "source": "Frame:sample_run:FRAME_000000",
+      "target": "Frame:sample_run:FRAME_000001",
+      "relation": "PRECEDES",
+      "directed": true,
+      "evidence_class": "inferred",
+      "evidence": [
+        {
+          "kind": "evidence_frame",
+          "frame_id": "FRAME_000000"
+        },
+        {
+          "kind": "evidence_frame",
+          "frame_id": "FRAME_000001"
+        }
+      ],
+      "provenance": {
+        "source": "evidence_index",
+        "file": "../sample_run/metadata/evidence_index.json",
+        "rule": "adjacent_in_extracted_frame_order",
+        "explanation": "FRAME_000000 comes right before FRAME_000001 in the extracted-frame order of this video. This is timeline adjacency only; it says nothing about movement or events."
+      },
+      "attributes": {
+        "gap_ms": 1000,
+        "gap_source_frames": 2
+      },
+      "uncertainty": null
+    },
+    {
+      "edge_id": "EDGE_d2385c210bb1",
+      "source": "Frame:sample_run:FRAME_000001",
+      "target": "Frame:sample_run:FRAME_000002",
+      "relation": "PRECEDES",
+      "directed": true,
+      "evidence_class": "inferred",
+      "evidence": [
+        {
+          "kind": "evidence_frame",
+          "frame_id": "FRAME_000001"
+        },
+        {
+          "kind": "evidence_frame",
+          "frame_id": "FRAME_000002"
+        }
+      ],
+      "provenance": {
+        "source": "evidence_index",
+        "file": "../sample_run/metadata/evidence_index.json",
+        "rule": "adjacent_in_extracted_frame_order",
+        "explanation": "FRAME_000001 comes right before FRAME_000002 in the extracted-frame order of this video. This is timeline adjacency only; it says nothing about movement or events."
+      },
+      "attributes": {
+        "gap_ms": 1000,
+        "gap_source_frames": 2
+      },
+      "uncertainty": null
+    },
+    {
+      "edge_id": "EDGE_8671d7bd98b2",
+      "source": "Observation:sample_run:DET_000000",
+      "target": "Camera:EXAMPLE_CAM_01",
+      "relation": "OBSERVED_BY_CAMERA",
+      "directed": true,
+      "evidence_class": "inferred",
+      "evidence": [
+        {
+          "kind": "evidence_record",
+          "record_id": "EV_000000",
+          "detection_id": "DET_000000"
+        },
+        {
+          "kind": "camera_metadata",
+          "source_video_id": "VID_DF3F6DDF858C",
+          "camera_id": "EXAMPLE_CAM_01"
+        }
+      ],
+      "provenance": {
+        "source": "camera_metadata",
+        "file": "../camera_metadata.example.json",
+        "rule": "video_mapped_to_camera_in_supplied_metadata",
+        "explanation": "DET_000000 was recorded in a video that your camera metadata maps to camera EXAMPLE_CAM_01."
+      },
+      "attributes": {},
+      "uncertainty": null
+    },
+    {
+      "edge_id": "EDGE_c47573224ec9",
+      "source": "Observation:sample_run:DET_000001",
+      "target": "Camera:EXAMPLE_CAM_01",
+      "relation": "OBSERVED_BY_CAMERA",
+      "directed": true,
+      "evidence_class": "inferred",
+      "evidence": [
+        {
+          "kind": "evidence_record",
+          "record_id": "EV_000001",
+          "detection_id": "DET_000001"
+        },
+        {
+          "kind": "camera_metadata",
+          "source_video_id": "VID_DF3F6DDF858C",
+          "camera_id": "EXAMPLE_CAM_01"
+        }
+      ],
+      "provenance": {
+        "source": "camera_metadata",
+        "file": "../camera_metadata.example.json",
+        "rule": "video_mapped_to_camera_in_supplied_metadata",
+        "explanation": "DET_000001 was recorded in a video that your camera metadata maps to camera EXAMPLE_CAM_01."
+      },
+      "attributes": {},
+      "uncertainty": null
+    },
+    {
+      "edge_id": "EDGE_1e67a9095f6c",
+      "source": "Observation:sample_run:DET_000002",
+      "target": "Camera:EXAMPLE_CAM_01",
+      "relation": "OBSERVED_BY_CAMERA",
+      "directed": true,
+      "evidence_class": "inferred",
+      "evidence": [
+        {
+          "kind": "evidence_record",
+          "record_id": "EV_000002",
+          "detection_id": "DET_000002"
+        },
+        {
+          "kind": "camera_metadata",
+          "source_video_id": "VID_DF3F6DDF858C",
+          "camera_id": "EXAMPLE_CAM_01"
+        }
+      ],
+      "provenance": {
+        "source": "camera_metadata",
+        "file": "../camera_metadata.example.json",
+        "rule": "video_mapped_to_camera_in_supplied_metadata",
+        "explanation": "DET_000002 was recorded in a video that your camera metadata maps to camera EXAMPLE_CAM_01."
+      },
+      "attributes": {},
+      "uncertainty": null
+    },
+    {
+      "edge_id": "EDGE_9f404545cb21",
+      "source": "Camera:EXAMPLE_CAM_01",
+      "target": "Location:EXAMPLE_LOCATION_01",
+      "relation": "LOCATED_AT",
+      "directed": true,
+      "evidence_class": "observed",
+      "evidence": [
+        {
+          "kind": "camera_metadata",
+          "camera_id": "EXAMPLE_CAM_01",
+          "location_id": "EXAMPLE_LOCATION_01"
+        }
+      ],
+      "provenance": {
+        "source": "camera_metadata",
+        "file": "../camera_metadata.example.json",
+        "rule": "stated_in_camera_metadata",
+        "explanation": "The camera metadata you supplied places camera EXAMPLE_CAM_01 at EXAMPLE_LOCATION_01."
+      },
+      "attributes": {},
+      "uncertainty": null
+    },
+    {
+      "edge_id": "EDGE_a34ce56aee12",
+      "source": "AnonymousPerson:sample_run:U01",
+      "target": "Event:EXAMPLE_EVENT_01",
+      "relation": "ASSOCIATED_WITH_EVENT",
+      "directed": true,
+      "evidence_class": "observed",
+      "evidence": [
+        {
+          "kind": "event_annotation",
+          "event_id": "EXAMPLE_EVENT_01",
+          "range_ms": [
+            0,
+            2000
+          ]
+        },
+        {
+          "kind": "evidence_cluster",
+          "cluster_id": "U01"
+        }
+      ],
+      "provenance": {
+        "source": "event_annotations",
+        "file": "../event_annotations.example.json",
+        "rule": "named_explicitly_in_annotation",
+        "explanation": "Your annotation for 'EXAMPLE annotation (replace with your own description)' names provisional cluster U01 explicitly. The cluster itself remains a provisional grouping, not an identity."
+      },
+      "attributes": {
+        "basis": "annotation_cluster_ids"
+      },
+      "uncertainty": {
+        "level": "provisional",
+        "reason": "the cluster is an algorithmic grouping of similar faces"
+      }
+    },
+    {
+      "edge_id": "EDGE_31f3aabe152f",
+      "source": "Frame:sample_run:FRAME_000000",
+      "target": "Event:EXAMPLE_EVENT_01",
+      "relation": "ASSOCIATED_WITH_EVENT",
+      "directed": true,
+      "evidence_class": "inferred",
+      "evidence": [
+        {
+          "kind": "event_annotation",
+          "event_id": "EXAMPLE_EVENT_01",
+          "range_ms": [
+            0,
+            2000
+          ]
+        },
+        {
+          "kind": "evidence_frame",
+          "frame_id": "FRAME_000000"
+        }
+      ],
+      "provenance": {
+        "source": "event_annotations",
+        "file": "../event_annotations.example.json",
+        "rule": "frame_time_inside_annotated_range",
+        "explanation": "Frame FRAME_000000 (0 ms) lies inside the range 0-2000 ms that you annotated as 'EXAMPLE annotation (replace with your own description)'. Being inside the time range does not mean anyone in the frame is involved."
+      },
+      "attributes": {
+        "basis": "time_overlap"
+      },
+      "uncertainty": null
+    },
+    {
+      "edge_id": "EDGE_ade358c11843",
+      "source": "Frame:sample_run:FRAME_000001",
+      "target": "Event:EXAMPLE_EVENT_01",
+      "relation": "ASSOCIATED_WITH_EVENT",
+      "directed": true,
+      "evidence_class": "inferred",
+      "evidence": [
+        {
+          "kind": "event_annotation",
+          "event_id": "EXAMPLE_EVENT_01",
+          "range_ms": [
+            0,
+            2000
+          ]
+        },
+        {
+          "kind": "evidence_frame",
+          "frame_id": "FRAME_000001"
+        }
+      ],
+      "provenance": {
+        "source": "event_annotations",
+        "file": "../event_annotations.example.json",
+        "rule": "frame_time_inside_annotated_range",
+        "explanation": "Frame FRAME_000001 (1000 ms) lies inside the range 0-2000 ms that you annotated as 'EXAMPLE annotation (replace with your own description)'. Being inside the time range does not mean anyone in the frame is involved."
+      },
+      "attributes": {
+        "basis": "time_overlap"
+      },
+      "uncertainty": null
+    },
+    {
+      "edge_id": "EDGE_3413fb0dddbd",
+      "source": "Frame:sample_run:FRAME_000002",
+      "target": "Event:EXAMPLE_EVENT_01",
+      "relation": "ASSOCIATED_WITH_EVENT",
+      "directed": true,
+      "evidence_class": "inferred",
+      "evidence": [
+        {
+          "kind": "event_annotation",
+          "event_id": "EXAMPLE_EVENT_01",
+          "range_ms": [
+            0,
+            2000
+          ]
+        },
+        {
+          "kind": "evidence_frame",
+          "frame_id": "FRAME_000002"
+        }
+      ],
+      "provenance": {
+        "source": "event_annotations",
+        "file": "../event_annotations.example.json",
+        "rule": "frame_time_inside_annotated_range",
+        "explanation": "Frame FRAME_000002 (2000 ms) lies inside the range 0-2000 ms that you annotated as 'EXAMPLE annotation (replace with your own description)'. Being inside the time range does not mean anyone in the frame is involved."
+      },
+      "attributes": {
+        "basis": "time_overlap"
+      },
+      "uncertainty": null
+    }
+  ]
+}

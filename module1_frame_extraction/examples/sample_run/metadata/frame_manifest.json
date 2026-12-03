@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "run_id": "sample_run",
+  "source_video": "sample_cctv.avi",
+  "source_video_id": "VID_FB78FABA5030",
+  "video_fps": 30.0,
+  "video_frame_count": 90,
+  "video_width": 160,
+  "video_height": 120,
+  "reported_duration_ms": 3000,
+  "sampling_interval_seconds": 1.0,
+  "extraction_status": "success",
+  "extracted_frame_count": 3,
+  "frames": [
+    {
+      "frame_id": "FRAME_000000",
+      "source_frame_index": 0,
+      "timestamp_ms": 0,
+      "image_path": "frames/frame_000000.jpg",
+      "width": 160,
+      "height": 120
+    },
+    {
+      "frame_id": "FRAME_000001",
+      "source_frame_index": 30,
+      "timestamp_ms": 1000,
+      "image_path": "frames/frame_000030.jpg",
+      "width": 160,
+      "height": 120
+    },
+    {
+      "frame_id": "FRAME_000002",
+      "source_frame_index": 60,
+      "timestamp_ms": 2000,
+      "image_path": "frames/frame_000060.jpg",
+      "width": 160,
+      "height": 120
+    }
+  ],
+  "module": "frame_extraction",
+  "created_utc": "2026-10-17T14:14:37+00:00",
+  "source_video_sha256": "fb78faba50307f818cee0b67d9544d19f448a17e9670a5642dbf79c53b59b858",
+  "sampling_interval_frames": 30,
+  "effective_sampling_interval_seconds": 1.0,
+  "timestamp_basis": "nominal: round_half_up(source_frame_index * 1000 / video_fps) using container FPS metadata; not an exact capture time; assumes constant frame rate",
+  "image_format": "jpg",
+  "frames_read": 90,
+  "failed_frames": [],
+  "warnings": []
+}

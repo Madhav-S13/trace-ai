@@ -1,0 +1,280 @@
+{
+  "schema_version": "1.0",
+  "module": "evidence_indexing",
+  "run_id": "sample_run",
+  "built_utc": "2026-11-04T05:58:13+00:00",
+  "indexing_status": "complete",
+  "path_base": "every path in this index is relative to the index root (the directory that contains 'metadata/'); absolute only if no relative path exists",
+  "source_manifests": {
+    "frame_manifest": {
+      "path": "metadata/frame_manifest.json",
+      "sha256": "d34d565b5433a8e58bb7bead084362ff260806e17e80a77db1407ca365f746c9",
+      "schema_version": "1.0",
+      "status": "success",
+      "module": "frame_extraction"
+    },
+    "preprocessing_manifest": {
+      "path": "metadata/preprocessing_manifest.json",
+      "sha256": "569e0a8bcea4606b63bf27a785126d988a846f3573ae6e0ae8c66c3471dfe14c",
+      "schema_version": "1.0",
+      "status": "complete",
+      "module": "preprocessing"
+    },
+    "detection_manifest": {
+      "path": "metadata/detection_manifest.json",
+      "sha256": "899ac73c9a3c005ef8fe17b5be36933eeb446343bf4b461786702ba66cd82c0a",
+      "schema_version": "1.0",
+      "status": "complete",
+      "module": "face_detection"
+    },
+    "clustering_manifest": {
+      "path": "metadata/clustering_manifest.json",
+      "sha256": "fa8e63f14f46bf139e7acd02f4efc5d0ba052a19b0d00e92263a551585d09d39",
+      "schema_version": "1.0",
+      "status": "complete",
+      "module": "face_embedding_clustering"
+    }
+  },
+  "source_video": {
+    "source_video_id": "VID_DF3F6DDF858C",
+    "source_video_path": "sample_scene.avi",
+    "video_fps": 2.0,
+    "video_width": 1024,
+    "video_height": 512,
+    "video_frame_count": 6,
+    "reported_duration_ms": 3000,
+    "timestamp_basis": "nominal: round_half_up(source_frame_index * 1000 / video_fps) using container FPS metadata; not an exact capture time; assumes constant frame rate"
+  },
+  "record_counts": {
+    "frames": 3,
+    "detections": 3,
+    "evidence_records": 3,
+    "orphan_observations": 0,
+    "clusters": 1
+  },
+  "validation": {
+    "error_count": 0,
+    "warning_count": 0,
+    "issues": []
+  },
+  "provisional_notice": "Cluster IDs are provisional anonymous groups of visually similar face observations from one run. They are not verified identities, and observation times do not prove continuous presence or movement.",
+  "frames": [
+    {
+      "frame_id": "FRAME_000000",
+      "source_frame_index": 0,
+      "timestamp_ms": 0,
+      "original_frame_path": "frames/frame_000000.jpg",
+      "processed_image_path": "preprocessed/frame_000000.jpg",
+      "extraction_status": "extracted",
+      "preprocessing_status": "success",
+      "detection_status": "success",
+      "detection_count": 1,
+      "detection_ids": [
+        "DET_000000"
+      ],
+      "original_width": 1024,
+      "original_height": 512,
+      "processed_width": 1024,
+      "processed_height": 512
+    },
+    {
+      "frame_id": "FRAME_000001",
+      "source_frame_index": 2,
+      "timestamp_ms": 1000,
+      "original_frame_path": "frames/frame_000002.jpg",
+      "processed_image_path": "preprocessed/frame_000002.jpg",
+      "extraction_status": "extracted",
+      "preprocessing_status": "success",
+      "detection_status": "success",
+      "detection_count": 0,
+      "detection_ids": [],
+      "original_width": 1024,
+      "original_height": 512,
+      "processed_width": 1024,
+      "processed_height": 512
+    },
+    {
+      "frame_id": "FRAME_000002",
+      "source_frame_index": 4,
+      "timestamp_ms": 2000,
+      "original_frame_path": "frames/frame_000004.jpg",
+      "processed_image_path": "preprocessed/frame_000004.jpg",
+      "extraction_status": "extracted",
+      "preprocessing_status": "success",
+      "detection_status": "success",
+      "detection_count": 2,
+      "detection_ids": [
+        "DET_000001",
+        "DET_000002"
+      ],
+      "original_width": 1024,
+      "original_height": 512,
+      "processed_width": 1024,
+      "processed_height": 512
+    }
+  ],
+  "clusters": [
+    {
+      "cluster_id": "U01",
+      "member_detection_ids": [
+        "DET_000000",
+        "DET_000001"
+      ],
+      "member_count": 2,
+      "first_observed_timestamp_ms": 0,
+      "last_observed_timestamp_ms": 2000,
+      "distinct_frame_count": 2,
+      "same_frame_conflict_count": 0,
+      "frame_ids": [
+        "FRAME_000000",
+        "FRAME_000002"
+      ],
+      "quality_flags": [],
+      "representative_detection_id": "DET_000000",
+      "missing_member_detection_ids": []
+    }
+  ],
+  "evidence_records": [
+    {
+      "record_id": "EV_000000",
+      "run_id": "sample_run",
+      "source_video_id": "VID_DF3F6DDF858C",
+      "source_video_path": "sample_scene.avi",
+      "frame_id": "FRAME_000000",
+      "source_frame_index": 0,
+      "timestamp_ms": 0,
+      "detection_id": "DET_000000",
+      "cluster_id": "U01",
+      "face_crop_path": "faces/DET_000000.jpg",
+      "processed_image_path": "preprocessed/frame_000000.jpg",
+      "original_frame_path": "frames/frame_000000.jpg",
+      "bbox_xyxy": [
+        176,
+        65,
+        273,
+        162
+      ],
+      "detection_confidence": 1.0,
+      "crop_width": 127,
+      "crop_height": 127,
+      "embedding_path": "embeddings/embeddings.npy",
+      "embedding_index": 0,
+      "embedding_dimension": 256,
+      "embedding_status": "success",
+      "cluster_membership_status": "clustered",
+      "evidence_validation_status": "valid",
+      "issue_codes": [],
+      "error": null,
+      "detection_source": "detection_manifest",
+      "crop_bbox_xyxy": [
+        161,
+        50,
+        288,
+        177
+      ],
+      "bbox_xyxy_original_frame": [
+        176.0,
+        65.0,
+        273.0,
+        162.0
+      ],
+      "cluster_similarity": 0.999394,
+      "noise_reason": null,
+      "alignment": "pixel_stand_in"
+    },
+    {
+      "record_id": "EV_000001",
+      "run_id": "sample_run",
+      "source_video_id": "VID_DF3F6DDF858C",
+      "source_video_path": "sample_scene.avi",
+      "frame_id": "FRAME_000002",
+      "source_frame_index": 4,
+      "timestamp_ms": 2000,
+      "detection_id": "DET_000001",
+      "cluster_id": "U01",
+      "face_crop_path": "faces/DET_000001.jpg",
+      "processed_image_path": "preprocessed/frame_000004.jpg",
+      "original_frame_path": "frames/frame_000004.jpg",
+      "bbox_xyxy": [
+        176,
+        66,
+        272,
+        162
+      ],
+      "detection_confidence": 1.0,
+      "crop_width": 126,
+      "crop_height": 126,
+      "embedding_path": "embeddings/embeddings.npy",
+      "embedding_index": 1,
+      "embedding_dimension": 256,
+      "embedding_status": "success",
+      "cluster_membership_status": "clustered",
+      "evidence_validation_status": "valid",
+      "issue_codes": [],
+      "error": null,
+      "detection_source": "detection_manifest",
+      "crop_bbox_xyxy": [
+        161,
+        51,
+        287,
+        177
+      ],
+      "bbox_xyxy_original_frame": [
+        176.0,
+        66.0,
+        272.0,
+        162.0
+      ],
+      "cluster_similarity": 0.999394,
+      "noise_reason": null,
+      "alignment": "pixel_stand_in"
+    },
+    {
+      "record_id": "EV_000002",
+      "run_id": "sample_run",
+      "source_video_id": "VID_DF3F6DDF858C",
+      "source_video_path": "sample_scene.avi",
+      "frame_id": "FRAME_000002",
+      "source_frame_index": 4,
+      "timestamp_ms": 2000,
+      "detection_id": "DET_000002",
+      "cluster_id": null,
+      "face_crop_path": "faces/DET_000002.jpg",
+      "processed_image_path": "preprocessed/frame_000004.jpg",
+      "original_frame_path": "frames/frame_000004.jpg",
+      "bbox_xyxy": [
+        750,
+        66,
+        848,
+        164
+      ],
+      "detection_confidence": 1.0,
+      "crop_width": 128,
+      "crop_height": 128,
+      "embedding_path": "embeddings/embeddings.npy",
+      "embedding_index": 2,
+      "embedding_dimension": 256,
+      "embedding_status": "success",
+      "cluster_membership_status": "unassigned",
+      "evidence_validation_status": "valid",
+      "issue_codes": [],
+      "error": null,
+      "detection_source": "detection_manifest",
+      "crop_bbox_xyxy": [
+        735,
+        51,
+        863,
+        179
+      ],
+      "bbox_xyxy_original_frame": [
+        750.0,
+        66.0,
+        848.0,
+        164.0
+      ],
+      "cluster_similarity": null,
+      "noise_reason": "no_dense_neighbourhood",
+      "alignment": "pixel_stand_in"
+    }
+  ]
+}

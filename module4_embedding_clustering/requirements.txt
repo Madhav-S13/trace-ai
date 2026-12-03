@@ -1,0 +1,4 @@
+# Runtime dependencies for TRACE-AI Module 4 (face embedding and clustering)
+opencv-python-headless>=4.8,<5
+numpy>=1.24
+scikit-learn>=1.3

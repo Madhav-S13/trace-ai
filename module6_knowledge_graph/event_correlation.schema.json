@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TRACE-AI event_correlation.json (schema_version 1.0)",
+  "type": "object",
+  "required": ["schema_version", "run_id", "built_utc", "parameters", "rules", "candidate_groups", "not_supported", "provisional_notice"],
+  "properties": {
+    "parameters": {"type": "object", "description": "burst_gap_ms and the candidate-matching settings used."},
+    "rules": {"type": "object", "description": "The documented rule behind each group type."},
+    "candidate_groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["group_id", "group_type", "evidence_class", "rule", "supporting_observation_ids", "timestamps_ms"],
+        "properties": {
+          "group_id": {"type": "string", "description": "Deterministic, e.g. GRP:person:U01, GRP:co:U01+U02, GRP:event:EVT_1, GRP:same:U01~U02."},
+          "group_type": {"enum": ["provisional_person", "co_observation", "event_association", "possible_same_person"]},
+          "evidence_class": {"enum": ["observed", "inferred", "uncertain"]},
+          "supporting_observation_ids": {"type": "array", "items": {"type": "string"}},
+          "timestamps_ms": {"type": "array", "items": {"type": "integer"}}
+        }
+      }
+    },
+    "not_supported": {"type": "array", "items": {"type": "string"}}
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "schema_version": "1.0",
+  "run_id": "sample_run",
+  "source_detection_manifest": "metadata/detection_manifest.json",
+  "embedding_model": {
+    "name": "PixelStandIn(test-only)",
+    "version": "pixel-16x16-gray",
+    "dimension": 256,
+    "note": "test-only stand-in; not a face-recognition model"
+  },
+  "embedding_dimension": 256,
+  "embedding_normalization": "l2 (unit length); cosine similarity = dot product; embeddings.npy is normalised, embeddings_raw.npy is the raw model output",
+  "similarity_metric": "cosine_similarity (cosine distance = 1 - similarity)",
+  "clustering_algorithm": "dbscan",
+  "clustering_parameters": {
+    "eps": 0.5,
+    "eps_meaning": "cosine distance = 1 - cosine similarity; eps 0.5 links faces with similarity >= 0.5",
+    "min_samples": 2,
+    "metric": "cosine",
+    "implementation": "sklearn.cluster.DBSCAN(metric='cosine', algorithm='brute')",
+    "min_cluster_size": 2,
+    "min_distinct_frames": 2,
+    "min_crop_size": 40,
+    "random_seed": 0,
+    "deterministic_note": "DBSCAN has no random component; border points depend on input order, which is fixed (detection manifest order)",
+    "calibration": "defaults are NOT calibrated on any footage; tune with --sweep / --evaluate"
+  },
+  "processing_status": "complete",
+  "input_detection_count": 3,
+  "valid_embedding_count": 3,
+  "failed_embedding_count": 0,
+  "cluster_count": 1,
+  "noise_observation_count": 1,
+  "observations": [
+    {
+      "detection_id": "DET_000000",
+      "frame_id": "FRAME_000000",
+      "source_frame_index": 0,
+      "timestamp_ms": 0,
+      "face_crop_path": "faces/DET_000000.jpg",
+      "embedding_path": "embeddings/embeddings.npy",
+      "embedding_index": 0,
+      "embedding_status": "success",
+      "cluster_id": "U01",
+      "processed_image_path": "preprocessed/frame_000000.jpg",
+      "bbox_xyxy": [
+        176,
+        65,
+        273,
+        162
+      ],
+      "detection_confidence": 1.0,
+      "crop_width": 127,
+      "crop_height": 127,
+      "alignment": "pixel_stand_in",
+      "cluster_similarity": 0.999394,
+      "noise_reason": null,
+      "warnings": []
+    },
+    {
+      "detection_id": "DET_000001",
+      "frame_id": "FRAME_000002",
+      "source_frame_index": 4,
+      "timestamp_ms": 2000,
+      "face_crop_path": "faces/DET_000001.jpg",
+      "embedding_path": "embeddings/embeddings.npy",
+      "embedding_index": 1,
+      "embedding_status": "success",
+      "cluster_id": "U01",
+      "processed_image_path": "preprocessed/frame_000004.jpg",
+      "bbox_xyxy": [
+        176,
+        66,
+        272,
+        162
+      ],
+      "detection_confidence": 1.0,
+      "crop_width": 126,
+      "crop_height": 126,
+      "alignment": "pixel_stand_in",
+      "cluster_similarity": 0.999394,
+      "noise_reason": null,
+      "warnings": []
+    },
+    {
+      "detection_id": "DET_000002",
+      "frame_id": "FRAME_000002",
+      "source_frame_index": 4,
+      "timestamp_ms": 2000,
+      "face_crop_path": "faces/DET_000002.jpg",
+      "embedding_path": "embeddings/embeddings.npy",
+      "embedding_index": 2,
+      "embedding_status": "success",
+      "cluster_id": null,
+      "processed_image_path": "preprocessed/frame_000004.jpg",
+      "bbox_xyxy": [
+        750,
+        66,
+        848,
+        164
+      ],
+      "detection_confidence": 1.0,
+      "crop_width": 128,
+      "crop_height": 128,
+      "alignment": "pixel_stand_in",
+      "cluster_similarity": null,
+      "noise_reason": "no_dense_neighbourhood",
+      "warnings": []
+    }
+  ],
+  "clusters": [
+    {
+      "cluster_id": "U01",
+      "member_detection_ids": [
+        "DET_000000",
+        "DET_000001"
+      ],
+      "member_count": 2,
+      "first_observed_timestamp_ms": 0,
+      "last_observed_timestamp_ms": 2000,
+      "distinct_frame_count": 2,
+      "same_frame_conflict_count": 0,
+      "quality_flags": [],
+      "representative_detection_id": "DET_000000",
+      "mean_pairwise_similarity": 0.997576,
+      "min_pairwise_similarity": 0.997576
+    }
+  ],
+  "module": "face_embedding_clustering",
+  "created_utc": "2026-10-28T11:53:43+00:00",
+  "opencv_version": "4.13.0",
+  "numpy_version": "2.4.4",
+  "sklearn_version": "1.8.0",
+  "skipped_embedding_count": 0,
+  "clustered_observation_count": 2,
+  "alignment_counts": {
+    "pixel_stand_in": 3
+  },
+  "dissolved_clusters": [],
+  "embedding_files": {
+    "normalized": "embeddings/embeddings.npy",
+    "raw": "embeddings/embeddings_raw.npy",
+    "shape": [
+      3,
+      256
+    ],
+    "dtype": "float32"
+  },
+  "contact_sheet": "clusters/contact_sheet.jpg",
+  "id_assignment_rule": "clusters that pass the evidence rules are sorted by (earliest member timestamp_ms, smallest member detection number) and numbered U01, U02, ...; width is max(2, digits of count)",
+  "source_run_dir": ".",
+  "source_processing_status": "complete",
+  "source_video": "sample_scene.avi",
+  "source_video_id": "VID_DF3F6DDF858C",
+  "provisional_notice": "Cluster IDs are provisional anonymous groups of visually similar faces within this run only. They are not verified identities, are not stable across runs or parameters, and say nothing about movement between cameras.",
+  "warnings": []
+}

@@ -1,0 +1,123 @@
+{
+  "schema_version": "1.0",
+  "module": "knowledge_graph",
+  "run_id": "sample_run",
+  "built_utc": "2026-11-25T06:39:34+00:00",
+  "parameters": {
+    "burst_gap_ms": 3000,
+    "candidate_matching_enabled": false,
+    "candidate_min_similarity": 0.5,
+    "candidate_min_members": 2
+  },
+  "rules": {
+    "provisional_person": "observations grouped by the provisional cluster id assigned by Module 4, ordered by timestamp; bursts split the ordered sightings wherever the gap exceeds burst_gap_ms (a grouping of sightings, not proof of continuous presence)",
+    "co_observation": "members of two provisional clusters appear in the same frame (an observed co-appearance; it does not establish any relationship between the people)",
+    "event_explicit_link": "an event annotation names these detections/clusters explicitly",
+    "event_temporal_overlap": "observation timestamps inside an annotated time range (does not imply involvement)",
+    "possible_same_person": "centroid_cosine_similarity_without_cooccurrence_v1: centroid cosine similarity >= threshold between two clusters with at least candidate_min_members members each that never share a frame (uncertain; never merges clusters)"
+  },
+  "candidate_groups": [
+    {
+      "group_id": "GRP:person:U01",
+      "group_type": "provisional_person",
+      "evidence_class": "inferred",
+      "cluster_id": "U01",
+      "node_id": "AnonymousPerson:sample_run:U01",
+      "rule": "provisional_person",
+      "supporting_observation_ids": [
+        "DET_000000",
+        "DET_000001"
+      ],
+      "observation_count": 2,
+      "distinct_frame_count": 2,
+      "first_observed_timestamp_ms": 0,
+      "last_observed_timestamp_ms": 2000,
+      "timestamps_ms": [
+        0,
+        2000
+      ],
+      "observations": [
+        {
+          "detection_id": "DET_000000",
+          "frame_id": "FRAME_000000",
+          "timestamp_ms": 0,
+          "source_frame_index": 0,
+          "detection_confidence": 1.0
+        },
+        {
+          "detection_id": "DET_000001",
+          "frame_id": "FRAME_000002",
+          "timestamp_ms": 2000,
+          "source_frame_index": 4,
+          "detection_confidence": 1.0
+        }
+      ],
+      "observation_bursts": [
+        {
+          "start_ms": 0,
+          "end_ms": 2000,
+          "observation_count": 2,
+          "detection_ids": [
+            "DET_000000",
+            "DET_000001"
+          ]
+        }
+      ],
+      "note": "first/last are the earliest and latest observation times; bursts group sightings by gap and do not prove continuous presence"
+    },
+    {
+      "group_id": "GRP:event:EXAMPLE_EVENT_01",
+      "group_type": "event_association",
+      "evidence_class": "observed",
+      "event_id": "EXAMPLE_EVENT_01",
+      "label": "EXAMPLE annotation (replace with your own description)",
+      "range_ms": [
+        0,
+        2000
+      ],
+      "rule": "event_explicit_link",
+      "explicit_links": {
+        "detection_ids": [],
+        "cluster_ids": [
+          "U01"
+        ],
+        "evidence_class": "observed"
+      },
+      "temporal_overlap": {
+        "rule": "event_temporal_overlap",
+        "evidence_class": "inferred",
+        "frame_ids": [
+          "FRAME_000000",
+          "FRAME_000001",
+          "FRAME_000002"
+        ],
+        "observation_ids": [
+          "DET_000000",
+          "DET_000001",
+          "DET_000002"
+        ],
+        "cluster_ids": [
+          "U01"
+        ],
+        "note": "present in the annotated time range; does not imply involvement in the event"
+      },
+      "supporting_observation_ids": [
+        "DET_000000",
+        "DET_000001",
+        "DET_000002"
+      ],
+      "timestamps_ms": [
+        0,
+        2000
+      ]
+    }
+  ],
+  "not_supported": [
+    "Movement, paths or trajectories: not inferred. Timestamps alone, without camera and location topology, cannot support them.",
+    "Cross-video or cross-camera relationships: not created. One evidence index describes one run and one video.",
+    "Identity: AnonymousPerson nodes are provisional clusters; no relationship asserts that a cluster is a particular person.",
+    "Wall-clock time: timestamps are nominal offsets from the start of the video, not capture times.",
+    "POSSIBLY_SAME_PERSON_AS: candidate matching is disabled. Clusters are never merged."
+  ],
+  "provisional_notice": "AnonymousPerson nodes are provisional groups of visually similar face observations from one run. They are not verified identities. A relationship in this graph shows what evidence supports it; it does not prove identity, presence, movement or causality."
+}

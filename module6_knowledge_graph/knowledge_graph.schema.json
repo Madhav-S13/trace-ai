@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TRACE-AI knowledge_graph.json (schema_version 1.0)",
+  "type": "object",
+  "required": ["schema_version", "run_id", "built_utc", "graph_status", "source", "graph_model", "counts", "validation",
+               "not_supported", "provisional_notice", "nodes", "edges"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "run_id": {"type": "string"},
+    "graph_status": {"enum": ["complete", "partial"], "description": "complete = no error-level issues; partial = at least one error. A failed build writes no graph."},
+    "source": {"type": "object", "description": "evidence_index (required) plus camera_metadata and event_annotations (null unless you supplied them), each with path and SHA-256."},
+    "graph_model": {"type": "object", "description": "The documented node types, the allowed (source type, target type) pairs per relation, and the evidence class of each relation."},
+    "counts": {"type": "object", "required": ["nodes", "edges", "nodes_by_type", "edges_by_relation", "edges_by_evidence_class"]},
+    "validation": {"type": "object", "required": ["error_count", "warning_count", "issues"]},
+    "not_supported": {"type": "array", "items": {"type": "string"}, "description": "What the available evidence cannot support, stated explicitly."},
+    "nodes": {"type": "array", "items": {"type": "object", "required": ["id", "type", "label", "attributes", "provenance"],
+              "properties": {"id": {"type": "string", "description": "Type:run:local-id (Video and Event ids are source-scoped); stable across rebuilds."},
+                             "type": {"enum": ["Video", "Frame", "Observation", "AnonymousPerson", "Camera", "Location", "Event"]}}}},
+    "edges": {"type": "array", "items": {"type": "object",
+              "required": ["edge_id", "source", "target", "relation", "directed", "evidence_class", "evidence", "provenance", "attributes", "uncertainty"],
+              "properties": {"edge_id": {"type": "string", "pattern": "^EDGE_[0-9a-f]{12}$", "description": "sha1 of relation|source|target; deterministic."},
+                             "relation": {"enum": ["CONTAINS_FRAME", "HAS_OBSERVATION", "OBSERVED_AS", "PRECEDES", "OBSERVED_BY_CAMERA", "LOCATED_AT", "ASSOCIATED_WITH_EVENT", "POSSIBLY_SAME_PERSON_AS"]},
+                             "evidence_class": {"enum": ["observed", "inferred", "uncertain"]},
+                             "evidence": {"type": "array", "minItems": 1, "description": "References (record ids, frame ids, cluster ids, annotation/camera entries) that support the edge."},
+                             "provenance": {"type": "object", "required": ["rule", "explanation"]},
+                             "uncertainty": {"type": ["object", "null"], "description": "Present for provisional (cluster membership) and uncertain (candidate) edges."}}}}
+  }
+}
